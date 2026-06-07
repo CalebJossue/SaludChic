@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud Chic — Para quienes cuidan de los demás</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #E8D7D1;
+    --rose-light: #F5F1EE;
+    --rose-mid: #CFAF9E;
+    --rose-deep: #B8917E;
+    --rose-text: #8B6355;
+    --charcoal: #2D2D2D;
+    --white: #FFFFFF;
+    --off-white: #FDFAF8;
+    --accent: #C4956A;
+    --green-soft: #D4E6D9;
+    --lavender: #E2DCF0;
+    --sky: #D6E8F0;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --shadow-soft: 0 4px 24px rgba(184,145,126,0.12);
+    --shadow-card: 0 2px 16px rgba(184,145,126,0.10);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--charcoal);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--rose-light); }
+  ::-webkit-scrollbar-thumb { background: var(--rose-mid); border-radius: 99px; }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5vw;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(184,145,126,0.15);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose-deep); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cart-btn {
+    position: relative;
+    background: var(--rose);
+    border: none;
+    border-radius: 99px;
+    padding: 0.55rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--rose-text);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cart-btn:hover { background: var(--rose-mid); color: white; transform: translateY(-1px); }
+  .cart-badge {
+    background: var(--accent);
+    color: white;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--charcoal);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 72px 5vw 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #FDF8F6 0%, #F5EDE8 40%, #EFE5DF 70%, #F8F2EF 100%);
+    z-index: 0;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-blob-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #E8D7D1 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+  .hero-blob-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, #D4E6D9 0%, transparent 70%);
+    bottom: 50px; left: -50px;
+    animation-delay: 3s;
+  }
+  .hero-blob-3 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #E2DCF0 0%, transparent 70%);
+    top: 200px; right: 300px;
+    animation-delay: 5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    border: 1px solid rgba(184,145,126,0.25);
+    border-radius: 99px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--rose-text);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    animation: fadeUp 1s 0.1s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rose-deep);
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--charcoal);
+    margin-bottom: 1.25rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #6B6B6B;
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose-deep) 0%, var(--accent) 100%);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 20px rgba(184,145,126,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(184,145,126,0.45);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--charcoal);
+    border: 1.5px solid rgba(184,145,126,0.35);
+    border-radius: 99px;
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--rose-deep);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(184,145,126,0.2);
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.8rem;
+    color: #999;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 80px 0 80px 40px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-image-frame {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+  }
+
+  .hero-main-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(184,145,126,0.25);
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-placeholder-img {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #F5EDE8 0%, #E8D7D1 40%, #CFAF9E 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .placeholder-icon {
+    font-size: 4rem;
+    opacity: 0.4;
+  }
+  .placeholder-text {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--rose-text);
+    opacity: 0.7;
+  }
+
+  .hero-float-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(184,145,126,0.2);
+    animation: floatCard 4s ease-in-out infinite;
+  }
+  .hero-float-1 {
+    bottom: 60px; left: -60px;
+    animation-delay: 0s;
+  }
+  .hero-float-2 {
+    top: 60px; right: -40px;
+    animation-delay: 2s;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .float-card-label {
+    font-size: 0.72rem;
+    color: #999;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .float-card-value {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .float-card-sub {
+    font-size: 0.75rem;
+    color: var(--rose-text);
+    margin-top: 0.1rem;
+  }
+  .float-stars {
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 5vw; }
+
+  .section-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose-text);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #777;
+    max-width: 540px;
+  }
+
+  /* ── MARQUEE BAND ── */
+  .marquee-band {
+    background: var(--rose);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--rose-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--rose-deep);
+    display: inline-block;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--off-white); }
+
+  .categories-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .category-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+  .category-card:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  .category-card:hover { transform: scale(1.01); }
+
+  .cat-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.4s ease;
+  }
+  .category-card:hover .cat-bg { transform: scale(1.04); }
+
+  .cat-bg-1 { background: linear-gradient(160deg, #E8D7D1 0%, #CFAF9E 50%, #B8917E 100%); }
+  .cat-bg-2 { background: linear-gradient(160deg, #D4E6D9 0%, #A8CDB3 100%); }
+  .cat-bg-3 { background: linear-gradient(160deg, #E2DCF0 0%, #C5B8E0 100%); }
+  .cat-bg-4 { background: linear-gradient(160deg, #D6E8F0 0%, #A8CED9 100%); }
+  .cat-bg-5 { background: linear-gradient(160deg, #F0E8D6 0%, #CFAF9E 100%); }
+  .cat-bg-6 { background: linear-gradient(160deg, #F0D6E0 0%, #D4889E 100%); }
+
+  .cat-label {
+    position: relative;
+    z-index: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    max-width: fit-content;
+  }
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .cat-count {
+    font-size: 0.75rem;
+    color: #999;
+  }
+  .cat-emoji {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    z-index: 1;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .product-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    background: none;
+    border: 1.5px solid rgba(184,145,126,0.25);
+    border-radius: 99px;
+    padding: 0.4rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: #777;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: var(--rose-text);
+    font-weight: 500;
+  }
+  .tab:hover:not(.active) {
+    border-color: var(--rose-mid);
+    color: var(--charcoal);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(184,145,126,0.12);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(184,145,126,0.18);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    background: var(--charcoal);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .product-badge.new { background: var(--rose-deep); }
+  .product-badge.best { background: var(--accent); }
+
+  .product-wishlist {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 1rem;
+    transition: transform 0.2s;
+    color: #ccc;
+  }
+  .product-wishlist:hover { transform: scale(1.15); color: var(--rose-deep); }
+  .product-wishlist.active { color: var(--rose-deep); }
+
+  .product-img {
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-img { transform: scale(1.03); }
+
+  .product-img-1 { background: linear-gradient(135deg, #F5EDE8 0%, #E8D7D1 100%); }
+  .product-img-2 { background: linear-gradient(135deg, #EBF5ED 0%, #D4E6D9 100%); }
+  .product-img-3 { background: linear-gradient(135deg, #EDE8F5 0%, #E2DCF0 100%); }
+  .product-img-4 { background: linear-gradient(135deg, #E8F1F5 0%, #D6E8F0 100%); }
+  .product-img-5 { background: linear-gradient(135deg, #F5F0E8 0%, #F0E8D6 100%); }
+  .product-img-6 { background: linear-gradient(135deg, #F5E8EE 0%, #F0D6E0 100%); }
+  .product-img-7 { background: linear-gradient(135deg, #F5EDE8 0%, #CFAF9E 100%); }
+  .product-img-8 { background: linear-gradient(135deg, #EDF5EE 0%, #A8CDB3 100%); }
+
+  .product-info {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .product-category {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--rose-text);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+  }
+  .product-price {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--charcoal);
+  }
+  .product-price-old {
+    font-size: 0.8rem;
+    color: #bbb;
+    text-decoration: line-through;
+    margin-left: 0.35rem;
+  }
+  .add-cart-btn {
+    background: var(--rose);
+    border: none;
+    border-radius: 10px;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--rose-text);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .add-cart-btn:hover {
+    background: var(--rose-deep);
+    color: white;
+    transform: scale(1.05);
+  }
+  .add-cart-btn.added {
+    background: #D4E6D9;
+    color: #3A7A4A;
+  }
+
+  /* ── WHY US ── */
+  .why-us {
+    background: linear-gradient(160deg, #FDF8F6 0%, #F5EDE8 50%, #FDF8F6 100%);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .why-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid rgba(184,145,126,0.12);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+  .why-icon-1 { background: linear-gradient(135deg, #E8D7D1, #CFAF9E); }
+  .why-icon-2 { background: linear-gradient(135deg, #D4E6D9, #A8CDB3); }
+  .why-icon-3 { background: linear-gradient(135deg, #E2DCF0, #C5B8E0); }
+  .why-icon-4 { background: linear-gradient(135deg, #D6E8F0, #A8CED9); }
+  .why-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.6rem;
+  }
+  .why-desc {
+    font-size: 0.875rem;
+    color: #888;
+    line-height: 1.65;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--off-white); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testi-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid rgba(184,145,126,0.12);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars {
+    color: var(--accent);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .testi-text {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--charcoal);
+    margin-bottom: 1.25rem;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+  }
+  .avatar-1 { background: linear-gradient(135deg, #CFAF9E, #B8917E); }
+  .avatar-2 { background: linear-gradient(135deg, #A8CDB3, #6FAD80); }
+  .avatar-3 { background: linear-gradient(135deg, #C5B8E0, #9B8AC4); }
+  .testi-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+  }
+  .testi-role {
+    font-size: 0.78rem;
+    color: #999;
+    margin-top: 0.1rem;
+  }
+
+  /* ── BRAND STORY ── */
+  .brand-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .story-visual {
+    position: relative;
+  }
+  .story-card-main {
+    background: linear-gradient(160deg, #E8D7D1 0%, #CFAF9E 60%, #B8917E 100%);
+    border-radius: 28px;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(184,145,126,0.3);
+  }
+  .story-card-float {
+    position: absolute;
+    bottom: -20px;
+    right: -30px;
+    background: white;
+    border-radius: 20px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 10px 40px rgba(184,145,126,0.2);
+    max-width: 200px;
+  }
+  .story-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--charcoal);
+    line-height: 1.5;
+  }
+  .story-quote-author {
+    font-size: 0.75rem;
+    color: var(--rose-text);
+    margin-top: 0.5rem;
+  }
+  .story-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 1.25rem;
+  }
+  .story-content p strong {
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: linear-gradient(160deg, #2D2D2D 0%, #3D3533 100%);
+    text-align: center;
+  }
+  .newsletter .section-eyebrow { color: var(--rose-mid); }
+  .newsletter .section-title { color: white; }
+  .newsletter .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+  .newsletter-perks {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .perk-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose-mid);
+    flex-shrink: 0;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 99px;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.4); }
+  .newsletter-input:focus { border-color: var(--rose-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.7);
+    padding: 5rem 5vw 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { color: white; display: block; margin-bottom: 1rem; }
+  .footer-brand p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    max-width: 260px;
+    margin-bottom: 1.5rem;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .social-btn {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .social-btn:hover { background: var(--rose-mid); color: white; }
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.7rem; }
+  .footer-col a {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--rose-mid); }
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #25D366;
+    color: white;
+    padding: 0.6rem 1.25rem;
+    border-radius: 99px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .whatsapp-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; }
+
+  /* ── CART PANEL ── */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .cart-panel {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 420px;
+    max-width: 100vw;
+    background: white;
+    z-index: 2001;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -8px 0 40px rgba(184,145,126,0.2);
+  }
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid rgba(184,145,126,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .cart-close {
+    background: var(--rose-light);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    transition: background 0.2s;
+  }
+  .cart-close:hover { background: var(--rose); }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+  }
+
+  .cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: #bbb;
+    gap: 1rem;
+  }
+  .cart-empty-icon { font-size: 3.5rem; }
+  .cart-empty p { font-size: 0.95rem; }
+
+  .cart-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(184,145,126,0.1);
+    animation: fadeUp 0.3s ease both;
+  }
+  .cart-item-img {
+    width: 72px; height: 72px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex-shrink: 0;
+  }
+  .cart-item-details { flex: 1; }
+  .cart-item-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.2rem;
+  }
+  .cart-item-price {
+    font-size: 0.875rem;
+    color: var(--rose-text);
+    font-weight: 500;
+  }
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .qty-btn {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--rose-light);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .qty-btn:hover { background: var(--rose); }
+  .qty-num {
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-width: 20px;
+    text-align: center;
+  }
+  .cart-item-remove {
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem;
+    transition: color 0.2s;
+    align-self: flex-start;
+  }
+  .cart-item-remove:hover { color: #e74c3c; }
+
+  .cart-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid rgba(184,145,126,0.15);
+    background: var(--off-white);
+  }
+  .cart-subtotal {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: #777;
+  }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(184,145,126,0.15);
+  }
+  .checkout-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--rose-deep) 0%, var(--accent) 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(184,145,126,0.35);
+  }
+  .checkout-btn:hover { opacity: 0.93; transform: translateY(-1px); }
+  .wa-checkout-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 0.75rem;
+  }
+  .wa-checkout-note a { color: var(--rose-text); text-decoration: none; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--charcoal);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 99px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    z-index: 3000;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast-icon { font-size: 1rem; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 100px;
+      text-align: center;
+    }
+    .hero-visual { display: none; }
+    .hero-stats { justify-content: center; }
+    .hero-actions { justify-content: center; }
+    .hero h1 { font-size: 2.5rem; }
+
+    .category-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .category-card:first-child {
+      grid-column: span 2;
+      aspect-ratio: 16/7;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .brand-story { grid-template-columns: 1fr; }
+    .story-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+    .menu-toggle { display: flex; }
+  }
+
+  @media (max-width: 560px) {
+    section { padding: 70px 5vw; }
+    .category-grid { grid-template-columns: 1fr; }
+    .category-card:first-child { grid-column: span 1; }
+    .product-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Salud <span>Chic</span></a>
+  <ul class="nav-links">
+    <li><a href="#categorias">Catálogo</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#historia">Nosotras</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()" aria-label="Carrito de compras">
+      🛍️ Carrito
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+    <button class="menu-toggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✨ Nueva colección disponible</div>
+    <h1>Quienes cuidan de los demás también merecen verse <em>increíbles.</em></h1>
+    <p class="hero-sub">Accesorios, uniformes y detalles diseñados para profesionales de la salud que no quieren renunciar a su estilo.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Comprar ahora →</a>
+      <a href="#categorias" class="btn-secondary">Ver colección</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-value">500+</span>
+        <span class="hero-stat-label">Clientas felices</span>
+      </div>
+      <div>
+        <span class="hero-stat-value">8</span>
+        <span class="hero-stat-label">Categorías</span>
+      </div>
+      <div>
+        <span class="hero-stat-value">⭐ 4.9</span>
+        <span class="hero-stat-label">Calificación</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-image-frame">
+      <div class="hero-main-card">
+        <div class="hero-placeholder-img">
+          <div class="placeholder-icon">🩺</div>
+          <div class="placeholder-text">Foto principal de campaña</div>
+        </div>
+      </div>
+      <div class="hero-float-card hero-float-1">
+        <div class="float-card-label">Más vendido</div>
+        <div class="float-card-value">Gorro Quirúrgico</div>
+        <div class="float-card-sub">Floral Pastel — ₡12.500</div>
+        <div class="float-stars">★★★★★</div>
+      </div>
+      <div class="hero-float-card hero-float-2">
+        <div class="float-card-label">Nuevo ingreso</div>
+        <div class="float-card-value">Scrub Set</div>
+        <div class="float-card-sub">Disponible ya</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-band">
+  <div class="marquee-inner">
+    <span class="marquee-item">Gorros quirúrgicos <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lanyards personalizados <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pines para Crocs <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Papelería médica <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Scrubs & Underscrubs <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Accesorios para el cabello <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lentes de protección <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Combos especiales <span class="marquee-dot"></span></span>
+    <!-- duplicado para loop -->
+    <span class="marquee-item">Gorros quirúrgicos <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lanyards personalizados <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pines para Crocs <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Papelería médica <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Scrubs & Underscrubs <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Accesorios para el cabello <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lentes de protección <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Combos especiales <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ── CATEGORIES ── -->
+<section class="categories" id="categorias">
+  <div class="categories-header reveal">
+    <div>
+      <span class="section-eyebrow">Colecciones</span>
+      <h2 class="section-title">Todo lo que necesitás,<br><em>en un solo lugar.</em></h2>
+    </div>
+    <a href="#productos" class="btn-secondary">Ver todo</a>
+  </div>
+
+  <div class="category-grid reveal">
+    <div class="category-card" onclick="filterProducts('gorros')">
+      <div class="cat-bg cat-bg-1"></div>
+      <div class="cat-emoji">🎭</div>
+      <div class="cat-label">
+        <span class="cat-name">Gorros Quirúrgicos</span>
+        <span class="cat-count">12 estilos</span>
+      </div>
+    </div>
+    <div class="category-card" onclick="filterProducts('lanyards')">
+      <div class="cat-bg cat-bg-2"></div>
+      <div class="cat-emoji">🏷️</div>
+      <div class="cat-label">
+        <span class="cat-name">Lanyards</span>
+        <span class="cat-count">8 diseños</span>
+      </div>
+    </div>
+    <div class="category-card" onclick="filterProducts('crocs')">
+      <div class="cat-bg cat-bg-3"></div>
+      <div class="cat-emoji">🩷</div>
+      <div class="cat-label">
+        <span class="cat-name">Pines para Crocs</span>
+        <span class="cat-count">20+ pines</span>
+      </div>
+    </div>
+    <div class="category-card" onclick="filterProducts('papeleria')">
+      <div class="cat-bg cat-bg-4"></div>
+      <div class="cat-emoji">📋</div>
+      <div class="cat-label">
+        <span class="cat-name">Papelería</span>
+        <span class="cat-count">6 artículos</span>
+      </div>
+    </div>
+    <div class="category-card" onclick="filterProducts('scrubs')">
+      <div class="cat-bg cat-bg-5"></div>
+      <div class="cat-emoji">🩺</div>
+      <div class="cat-label">
+        <span class="cat-name">Scrubs & Underscrubs</span>
+        <span class="cat-count">Tallas XS–XL</span>
+      </div>
+    </div>
+    <div class="category-card" onclick="filterProducts('combos')">
+      <div class="cat-bg cat-bg-6"></div>
+      <div class="cat-emoji">🎁</div>
+      <div class="cat-label">
+        <span class="cat-name">Combos Especiales</span>
+        <span class="cat-count">Ahorrá más</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="productos">
+  <div class="products-header reveal">
+    <div>
+      <span class="section-eyebrow">Tienda</span>
+      <h2 class="section-title">Productos <em>destacados</em></h2>
+    </div>
+    <div class="product-tabs">
+      <button class="tab active" onclick="setTab(this,'todos')">Todos</button>
+      <button class="tab" onclick="setTab(this,'gorros')">Gorros</button>
+      <button class="tab" onclick="setTab(this,'lanyards')">Lanyards</button>
+      <button class="tab" onclick="setTab(this,'scrubs')">Scrubs</button>
+      <button class="tab" onclick="setTab(this,'accesorios')">Accesorios</button>
+    </div>
+  </div>
+
+  <div class="product-grid" id="product-grid">
+    <!-- Products are rendered by JS -->
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="why-us">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0;" class="reveal">
+    <span class="section-eyebrow">¿Por qué Salud Chic?</span>
+    <h2 class="section-title">Una marca hecha con <em>amor</em> para vos</h2>
+    <p class="section-sub" style="margin:0 auto;">Entendemos tu mundo porque también es el nuestro. Cada producto está pensado para la realidad del día a día en salud.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon why-icon-1">✨</div>
+      <h3 class="why-title">Diseños exclusivos</h3>
+      <p class="why-desc">Piezas únicas que no encontrarás en ninguna tienda médica típica. Tu estilo, tu identidad.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon why-icon-2">🌿</div>
+      <h3 class="why-title">Calidad premium</h3>
+      <p class="why-desc">Materiales seleccionados que aguantan el ritmo de tu día sin perder la elegancia.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon why-icon-3">🚀</div>
+      <h3 class="why-title">Envíos rápidos</h3>
+      <p class="why-desc">Coordinamos entregas en todo Costa Rica. Tu pedido llega directo a tu puerta.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon why-icon-4">💬</div>
+      <h3 class="why-title">Atención personal</h3>
+      <p class="why-desc">Respondemos por WhatsApp con rapidez y te asesoramos para que encuentres lo que buscás.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0;" class="reveal">
+    <span class="section-eyebrow">Reseñas</span>
+    <h2 class="section-title">Lo que dice nuestra <em>comunidad</em></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Mi gorro quirúrgico de Salud Chic es lo más chic que tengo en el quirófano. Todas mis colegas me preguntan dónde lo compré."</p>
+      <div class="testi-author">
+        <div class="testi-avatar avatar-1">VA</div>
+        <div>
+          <div class="testi-name">Valeria A.</div>
+          <div class="testi-role">Médica cirujana, HNN</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Como estudiante de odonto, el lanyard y los pines para mis Crocs me hacen sentir que tengo mi propio estilo dentro de la clínica."</p>
+      <div class="testi-author">
+        <div class="testi-avatar avatar-2">SC</div>
+        <div>
+          <div class="testi-name">Sofía C.</div>
+          <div class="testi-role">Estudiante de Odontología, UCR</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Compré un combo de regalo para una colega enfermera y quedó encantada. La presentación y la calidad son impresionantes."</p>
+      <div class="testi-author">
+        <div class="testi-avatar avatar-3">MP</div>
+        <div>
+          <div class="testi-name">María P.</div>
+          <div class="testi-role">Nutricionista</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BRAND STORY ── -->
+<section id="historia">
+  <div class="brand-story">
+    <div class="story-visual reveal">
+      <div class="story-card-main">
+        <span style="font-size:5rem;">🌸</span>
+      </div>
+      <div class="story-card-float">
+        <p class="story-quote">"Nacimos para quienes dedican su vida a cuidar a otros."</p>
+        <p class="story-quote-author">— Fundadora, Salud Chic</p>
+      </div>
+    </div>
+    <div class="story-content reveal">
+      <span class="section-eyebrow">Nuestra historia</span>
+      <h2 class="section-title">Nacimos para quienes dedican su vida a <em>cuidar a otros.</em></h2>
+      <p>Salud Chic nació de una inquietud sencilla: ¿por qué los profesionales de la salud tenían que conformarse con accesorios aburridos y uniformes sin personalidad?</p>
+      <p><strong>Creemos que verse bien y sentirse bien son la misma cosa.</strong> Que entrar al hospital, la clínica o la universidad con un look que te represente te da confianza, energía y alegría — y eso se traduce directamente en cómo cuidas a tus pacientes.</p>
+      <p>Somos una marca costarricense, hecha con amor, para la nueva generación de profesionales de la salud que quieren brillar dentro y fuera del trabajo.</p>
+      <a href="https://wa.link/jy9lbi" target="_blank" class="btn-primary" style="margin-top:1rem; display:inline-flex;">Hacer un pedido →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter" id="contacto">
+  <span class="section-eyebrow reveal">Comunidad</span>
+  <h2 class="section-title reveal">Únete a la comunidad<br><em>Salud Chic</em></h2>
+  <p class="section-sub reveal">Sé la primera en enterarte de nuevos lanzamientos, colecciones exclusivas y descuentos especiales.</p>
+  <div class="newsletter-perks reveal">
+    <div class="perk"><div class="perk-dot"></div>Descuentos exclusivos</div>
+    <div class="perk"><div class="perk-dot"></div>Lanzamientos anticipados</div>
+    <div class="perk"><div class="perk-dot"></div>Contenido de estilo</div>
+    <div class="perk"><div class="perk-dot"></div>Sin spam</div>
+  </div>
+  <div class="newsletter-form reveal">
+    <input type="email" class="newsletter-input" placeholder="tu@correo.com" id="email-input">
+    <button class="btn-primary" onclick="subscribeEmail()">Suscribirme</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Salud <span style="color:var(--rose-mid)">Chic</span></a>
+      <p>Accesorios y uniformes diseñados con amor para profesionales de la salud costarricenses que quieren verse increíbles.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+        <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+        <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+        <a href="https://wa.link/jy9lbi" class="social-btn" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Catálogo</h4>
+      <ul>
+        <li><a href="#">Gorros quirúrgicos</a></li>
+        <li><a href="#">Lanyards</a></li>
+        <li><a href="#">Pines para Crocs</a></li>
+        <li><a href="#">Papelería</a></li>
+        <li><a href="#">Scrubs & Underscrubs</a></li>
+        <li><a href="#">Combos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#">Sobre nosotras</a></li>
+        <li><a href="#">Política de envíos</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.link/jy9lbi">📱 WhatsApp</a></li>
+        <li><a href="#">📧 Email</a></li>
+        <li><a href="#">📍 Costa Rica</a></li>
+      </ul>
+      <br>
+      <a href="https://wa.link/jy9lbi" class="whatsapp-btn" target="_blank">
+        💬 Escribinos ahora
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Salud Chic. Hecho con 🩷 en Costa Rica.</p>
+    <p>Consultas: <a href="tel:+50687025381" style="color:var(--rose-mid); text-decoration:none;">8702-5381</a></p>
+  </div>
+</footer>
+
+<!-- ── CART PANEL ── -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cart-panel" role="dialog" aria-label="Carrito de compras">
+  <div class="cart-header">
+    <h3>🛍️ Mi carrito</h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Tu carrito está vacío.<br>¡Agrega algo increíble!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal-val">₡0</span></div>
+    <div class="cart-subtotal"><span>Envío</span><span>A coordinar</span></div>
+    <div class="cart-total"><span>Total</span><span id="cart-total-val">₡0</span></div>
+    <button class="checkout-btn" onclick="whatsappCheckout()">
+      💬 Hacer pedido por WhatsApp
+    </button>
+    <p class="wa-checkout-note">Te contactaremos para coordinar el pago y envío.</p>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Producto agregado</span>
+</div>
+
+<script>
+const PRODUCTS = [
+  { id:1, name:'Gorro Quirúrgico Floral', cat:'gorros', emoji:'🎭', bg:'product-img-1', price:12500, oldPrice:15000, badge:'best', badgeText:'Más vendido' },
+  { id:2, name:'Gorro Quirúrgico Tie-Dye', cat:'gorros', emoji:'🌈', bg:'product-img-7', price:12500, oldPrice:null, badge:'new', badgeText:'Nuevo' },
+  { id:3, name:'Lanyard Personalizado', cat:'lanyards', emoji:'🏷️', bg:'product-img-2', price:7500, oldPrice:null, badge:null },
+  { id:4, name:'Set de Pines para Crocs', cat:'crocs', emoji:'🩷', bg:'product-img-3', price:5000, oldPrice:6500, badge:'new', badgeText:'Nuevo' },
+  { id:5, name:'Cuaderno Médico A5', cat:'papeleria', emoji:'📋', bg:'product-img-4', price:8900, oldPrice:null, badge:null },
+  { id:6, name:'Scrub Set Premium', cat:'scrubs', emoji:'🩺', bg:'product-img-5', price:38000, oldPrice:45000, badge:'best', badgeText:'Premium' },
+  { id:7, name:'Diadema con Lazo Chic', cat:'accesorios', emoji:'🎀', bg:'product-img-6', price:6500, oldPrice:null, badge:null },
+  { id:8, name:'Combo Starter Kit', cat:'combos', emoji:'🎁', bg:'product-img-8', price:22000, oldPrice:28000, badge:'best', badgeText:'Ahorro' },
+];
+
+let cart = [];
+let wishlist = new Set();
+let currentFilter = 'todos';
+
+function fmt(n) {
+  return '₡' + n.toLocaleString('es-CR');
+}
+
+function renderProducts(filter = 'todos') {
+  const grid = document.getElementById('product-grid');
+  const filtered = filter === 'todos' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      ${p.badge ? `<div class="product-badge ${p.badge}">${p.badgeText}</div>` : ''}
+      <button class="product-wishlist ${wishlist.has(p.id)?'active':''}" onclick="toggleWishlist(${p.id}, this)" aria-label="Guardar en favoritos">
+        ${wishlist.has(p.id) ? '🩷' : '🤍'}
+      </button>
+      <div class="product-img ${p.bg}">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-category">${catLabel(p.cat)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">${fmt(p.price)}</span>
+            ${p.oldPrice ? `<span class="product-price-old">${fmt(p.oldPrice)}</span>` : ''}
+          </div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id}, this)" id="btn-${p.id}">
+            + Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function catLabel(cat) {
+  const m = { gorros:'Gorros quirúrgicos', lanyards:'Lanyards', crocs:'Pines Crocs', papeleria:'Papelería', scrubs:'Scrubs', accesorios:'Accesorios', combos:'Combos' };
+  return m[cat] || cat;
+}
+
+function setTab(el, filter) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = filter;
+  renderProducts(filter);
+}
+
+function filterProducts(filter) {
+  const tab = [...document.querySelectorAll('.tab')].find(t => t.onclick && t.onclick.toString().includes(filter));
+  currentFilter = filter;
+  renderProducts(filter);
+  document.getElementById('productos').scrollIntoView({ behavior:'smooth' });
+}
+
+function toggleWishlist(id, btn) {
+  if (wishlist.has(id)) { wishlist.delete(id); btn.textContent = '🤍'; btn.classList.remove('active'); }
+  else { wishlist.add(id); btn.textContent = '🩷'; btn.classList.add('active'); showToast('💕 Guardado en favoritos'); }
+}
+
+function addToCart(id, btn) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...p, qty: 1 }); }
+  updateCartUI();
+  btn.textContent = '✓ Agregado';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = '+ Agregar'; btn.classList.remove('added'); }, 1800);
+  showToast('🛍️ ' + p.name + ' agregado');
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('cart-subtotal-val').textContent = fmt(total);
+  document.getElementById('cart-total-val').textContent = fmt(total);
+
+  const isEmpty = cart.length === 0;
+  document.getElementById('cart-footer').style.display = isEmpty ? 'none' : 'block';
+
+  const itemsEl = document.getElementById('cart-items');
+  if (isEmpty) {
+    itemsEl.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío.<br>¡Agrega algo increíble!</p></div>';
+    return;
+  }
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="cart-item" id="ci-${item.id}">
+      <div class="cart-item-img ${item.bg}">${item.emoji}</div>
+      <div class="cart-item-details">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${fmt(item.price)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeItem(${item.id})" aria-label="Eliminar">✕</button>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeItem(id);
+  else updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function openCart() {
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function whatsappCheckout() {
+  if (cart.length === 0) return;
+  const lines = cart.map(i => `• ${i.name} x${i.qty} — ${fmt(i.price * i.qty)}`).join('%0A');
+  const total = fmt(cart.reduce((s,i) => s + i.price * i.qty, 0));
+  const msg = `Hola! Quiero hacer un pedido de Salud Chic:%0A%0A${lines}%0A%0ATotal estimado: ${total}%0A%0APor favor, ¿me podrían confirmar disponibilidad y coordinar el envío?`;
+  window.open(`https://wa.me/50687025381?text=${msg}`, '_blank');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function subscribeEmail() {
+  const val = document.getElementById('email-input').value.trim();
+  if (!val || !val.includes('@')) { showToast('⚠️ Ingresá un email válido'); return; }
+  showToast('🎉 ¡Te suscribiste exitosamente!');
+  document.getElementById('email-input').value = '';
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Keyboard close cart
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
